@@ -30,7 +30,7 @@
 .hero .tagline { position: absolute; left: var(--pad-x); bottom: clamp(40px, 7.5vh, 70px); font-size: clamp(24px, 2.65vw, 44px); line-height: 1.2; font-weight: 300; letter-spacing: -0.01em; }
 .hero .tagline strong { font-weight: 700; display: block; }
 
-.hero .cta-row { position: absolute; right: var(--pad-x); bottom: clamp(40px, 7.5vh, 70px); display: flex; }
+.hero .cta-row { position: absolute; right: var(--pad-x); bottom: clamp(40px, 7.5vh, 70px); display: flex; align-items: center; gap: 12px; }
 .hero .cta { flex: none; padding: 0 15px; height: 48px; display: inline-flex; align-items: center; border: 1.5px solid rgba(255,255,255,.85); border-radius: 6px; background: rgba(0,0,0,.15); color: #fff; font-size: 14px; font-weight: 400; text-decoration: none; cursor: pointer; transition: background .25s, color .25s; }
 .hero .cta:hover { background: #fff; color: #000; }
 

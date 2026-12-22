@@ -32,7 +32,9 @@ block of `src/index.css`.
 - `src/hooks/usePointerLight.js` lights the panel under the pointer and tilts `.tilt` panels.
 - A skill shows a number when a project tag matches it; `skillAliases` in
   `portfolio.js` handles different spellings.
-- Certificates sit on a 3D ring (`CertificateRing.jsx`): drag, arrows or dots.
+- Certificates are split into two tabs, courses and committee & organization
+  (`mbecCertificates`), each with its own 3D ring (`CertificateRing.jsx`): drag,
+  arrows or dots.
 - The contact section has a second cube; its words are `contactStage` in `portfolio.js`.
 
 - Awards are the `awards` list in `portfolio.js`; poster images are in `public/media/awards/`.

@@ -3,7 +3,7 @@ import SocialLinks from './SocialLinks.jsx'
 
 export default function Profile() {
   return (
-    <section id="profile" aria-labelledby="profile-title" className="grid gap-5 py-16 sm:py-24 md:grid-cols-[21rem_1fr]">
+    <section id="profile" aria-labelledby="profile-title" className="grid scroll-mt-0 gap-5 pt-20 pb-16 sm:py-24 md:grid-cols-[21rem_1fr]">
       <div className="glass tilt portrait mx-auto w-full max-w-[21rem] self-center">
         <span aria-hidden="true" className="portrait-word">Hello</span>
         <img src={profile.photo} alt={`Portrait of ${profile.name}`} width="800" height="1000" className="portrait-person" />

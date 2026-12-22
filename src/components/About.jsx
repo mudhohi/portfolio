@@ -1,4 +1,4 @@
-import { awards, certifications, education, mbecCertificates, profile, projects } from '../data/portfolio.js'
+import { awards, certifications, education, profile, projects } from '../data/portfolio.js'
 import Section from './Section.jsx'
 
 export default function About() {
@@ -6,7 +6,7 @@ export default function About() {
     { value: profile.gpa.split('/')[0], label: `GPA out of ${profile.gpa.split('/')[1]}` },
     { value: projects.length, label: 'projects', href: '#projects' },
     { value: awards.length, label: 'awards', href: '#awards' },
-    { value: certifications.length + Object.keys(mbecCertificates).length, label: 'certificates', href: '#certifications' },
+    { value: certifications.length, label: 'course certificates', href: '#certifications' },
   ]
 
   return (

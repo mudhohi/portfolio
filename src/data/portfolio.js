@@ -26,7 +26,7 @@ export const hero = {
   tagline: ['Informatics student', 'building for', 'Web, Data & AI.'],
   cta: { label: 'View Projects', href: '#projects' },
   links: [
-    { label: 'About', href: '#about' },
+    { label: 'About', href: '#profile' },
     { label: 'Projects', href: '#projects' },
     { label: 'Contact', href: '#contact' },
   ],
@@ -38,6 +38,7 @@ export const contactStage = ['Let\'s', 'Connect']
 export const socials = [
   { label: 'GitHub', icon: 'github', url: 'https://github.com/mudhohi' },
   { label: 'LinkedIn', icon: 'linkedin', url: 'https://www.linkedin.com/in/ahmad-faqih-mudhohi-3a87271a9/' },
+  { label: 'WhatsApp', icon: 'whatsapp', url: `https://wa.me/${profile.phone.replace(/\D/g, '')}` },
   { label: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/faqihmdhh' },
 ]
 

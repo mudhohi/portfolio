@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { contactStage, profile } from '../data/portfolio.js'
+import { contactStage, profile, socials } from '../data/portfolio.js'
 import useGlassScene from '../hooks/useGlassScene.js'
 import CubeArrows from './CubeArrows.jsx'
 import Icon from './Icon.jsx'
 import SocialLinks from './SocialLinks.jsx'
+
+const whatsapp = socials.find((s) => s.icon === 'whatsapp')
 
 export default function Contact() {
   const stageRef = useRef(null)
@@ -48,8 +50,8 @@ export default function Contact() {
               <Icon name={status === 'copied' ? 'check' : 'copy'} className="size-4" />
               {status === 'copied' ? 'Email copied!' : profile.email}
             </button>
-            <a href={`tel:${profile.phone.replace(/[^+\d]/g, '')}`} className="btn">
-              <Icon name="phone" className="size-4" /> {profile.phone}
+            <a href={whatsapp.url} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${profile.phone}`} className="btn">
+              <Icon name="whatsapp" className="size-4" /> {profile.phone}
             </a>
           </div>
           <p role="status" className="mt-3 min-h-5 text-sm text-soft">

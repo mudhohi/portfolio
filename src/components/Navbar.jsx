@@ -32,7 +32,7 @@ export default function Navbar() {
   const links = navLinks.map((label) => (
     <a
       key={label}
-      href={`#${label.toLowerCase()}`}
+      href={label === 'About' ? '#profile' : `#${label.toLowerCase()}`} // About starts at the photo and name
       onClick={() => setOpen(false)}
       className="relative py-2 text-sm font-medium after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-right after:scale-x-0 after:bg-fg after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100"
     >

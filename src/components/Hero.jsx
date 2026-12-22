@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { hero } from '../data/portfolio.js'
 import useGlassScene from '../hooks/useGlassScene.js'
 import CubeArrows from './CubeArrows.jsx'
+import SocialLinks from './SocialLinks.jsx'
 import './Hero.css'
 
 export default function Hero() {
@@ -38,6 +39,7 @@ export default function Hero() {
         </p>
         <div className="cta-row">
           <a href={hero.cta.href} className="cta">{hero.cta.label}</a>
+          <SocialLinks only={['LinkedIn', 'WhatsApp']} />
         </div>
         {!failed && <div className={loaded ? 'loader done' : 'loader'} id="loader" aria-hidden={loaded}>Loading model</div>}
       </div>

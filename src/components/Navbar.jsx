@@ -44,7 +44,7 @@ export default function Navbar() {
     <header className={`fixed inset-x-3 top-3 z-50 mx-auto max-w-6xl transition-[translate,visibility] duration-300 sm:inset-x-6 ${shown ? 'visible translate-y-0' : 'invisible -translate-y-[130%]'}`}>
       <nav aria-label="Main" className="glass flex h-14 items-center justify-between !rounded-full pr-2 pl-5">
         <a href="#hero" className="flex items-center gap-2 text-[15px]">
-          <i aria-hidden="true" className="h-7 w-3.5 rounded-r-full bg-fg" />
+          <img src="/favicon.svg" alt="" className="size-8" />
           <span><b className="font-bold">{hero.logo[0]}</b> {hero.logo[1]}</span>
         </a>
         <div className="hidden gap-5 lg:flex xl:gap-7">{links}</div>

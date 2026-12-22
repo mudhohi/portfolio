@@ -22,7 +22,7 @@ export default function Hero() {
         <h1 className="sr-only">{hero.headline.join(' ')}</h1>
         <header className="nav">
           <a href="#hero" className="logo">
-            <i className="logo-mark" />
+            <img src="/favicon.svg" alt="" className="logo-mark" />
             <b>{hero.logo[0]}</b>
             <span>{hero.logo[1]}</span>
           </a>

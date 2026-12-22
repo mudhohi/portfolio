@@ -1,0 +1,48 @@
+.hero {
+  --fg: #fff;
+  --pad-x: clamp(20px, 6.95vw, 120px);
+  position: relative; width: 100%; height: 100vh; height: 100svh; min-height: 520px;
+  overflow: hidden; background: #000; color: var(--fg);
+  font-family: 'Poppins', sans-serif;
+}
+.hero .ui { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.hero .ui a, .hero .ui button { pointer-events: auto; }
+.hero .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Only shown if WebGL is unavailable */
+.hero .fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: min(17vw, 19vh, 170px); font-weight: 800; line-height: 1.07; color: #e9e9e9; }
+
+.hero .nav { position: absolute; top: clamp(24px, 4.7vh, 40px); left: var(--pad-x); right: var(--pad-x); display: flex; align-items: center; justify-content: space-between; }
+.hero .logo { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-size: 15px; letter-spacing: -0.01em; }
+.hero .logo-mark { width: 20px; height: 40px; background: #fff; border-radius: 0 20px 20px 0; }
+.hero .logo b { font-weight: 700; }
+.hero .logo span { font-weight: 400; }
+.hero .nav-links { display: flex; gap: clamp(20px, 4.1vw, 60px); list-style: none; }
+.hero .nav-links a { color: #fff; text-decoration: none; font-size: 15px; font-weight: 500; position: relative; }
+.hero .nav-links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s ease; }
+.hero .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+.hero .arrows { position: absolute; top: 18.9%; right: var(--pad-x); display: flex; gap: 24px; transform: translateY(-50%); }
+.arrow { width: 38px; height: 38px; border-radius: 50%; border: 2.5px solid #fff; background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer; transition: background .25s, color .25s; }
+.arrow svg { width: 18px; height: 18px; }
+.arrow:hover { background: #fff; color: #000; }
+
+.hero .tagline { position: absolute; left: var(--pad-x); bottom: clamp(40px, 7.5vh, 70px); font-size: clamp(24px, 2.65vw, 44px); line-height: 1.2; font-weight: 300; letter-spacing: -0.01em; }
+.hero .tagline strong { font-weight: 700; display: block; }
+
+.hero .cta-row { position: absolute; right: var(--pad-x); bottom: clamp(40px, 7.5vh, 70px); display: flex; }
+.hero .cta { flex: none; padding: 0 15px; height: 48px; display: inline-flex; align-items: center; border: 1.5px solid rgba(255,255,255,.85); border-radius: 6px; background: rgba(0,0,0,.15); color: #fff; font-size: 14px; font-weight: 400; text-decoration: none; cursor: pointer; transition: background .25s, color .25s; }
+.hero .cta:hover { background: #fff; color: #000; }
+
+.hero .loader { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; opacity: .6; transition: opacity .6s; }
+.hero .loader.done { opacity: 0; }
+
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+  .hero .arrows { top: 15%; gap: 14px; }
+  .hero .tagline { bottom: clamp(112px, 15vh, 160px); }
+  .hero .cta-row { right: auto; left: var(--pad-x); bottom: clamp(32px, 5vh, 56px); }
+}
+@media (max-width: 640px) {
+  .hero .nav-links { gap: 16px; }
+  .hero .nav-links a, .hero .logo { font-size: 13px; }
+}

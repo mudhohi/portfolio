@@ -323,11 +323,13 @@ export const certifications = [
     year: '2025',
     image: certificate('ccna-introduction-to-networks-2025', 'CCNA: Introduction to Networks – Cisco Networking Academy', '23 May 2025'),
   },
-  { title: 'Database Design and Programming with SQL', issuer: 'Oracle Academy', year: '2024' },
-  // Optional per certification: year, image, link (public page that proves it).
   {
     title: 'Understanding Artificial Intelligence',
     issuer: 'DataCamp, 2-hour course',
+    year: '2024',
+    image: certificate('understanding-ai-2024', 'Understanding Artificial Intelligence – DataCamp', '21 November 2024', '#37,428,936', 'DataCamp certificate'),
     link: { label: 'Verify on DataCamp', url: 'https://www.datacamp.com/completed/statement-of-accomplishment/course/fed9af160debd4c33e92932955d2cb227ab74b2e' },
   },
+  // Optional per certification: year, image, link (public page that proves it).
+  { title: 'Database Design and Programming with SQL', issuer: 'Oracle Academy', year: '2024' },
 ]

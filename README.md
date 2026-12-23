@@ -42,7 +42,9 @@ block of `src/index.css`.
 ## Mini game
 
 "Beat the Model" (`src/components/Game.jsx`): the visitor guesses the class of a new point
-on a scatter plot and competes with a k-nearest-neighbors model over 10 rounds. The last five have less data, which the model handles worse. Data
+on a scatter plot and competes with a k-nearest-neighbors model over 10 rounds. The last five have less data, which the model handles worse. After
+each answer the board is shaded with the model's decision areas, and a slider changes K
+to show how the border moves (the score still uses the default `K`). Data
 shapes, round count and `K` are in `src/game.js`.
 
 ## 3D hero

@@ -31,10 +31,33 @@ const shapes = {
 }
 
 // The k closest points to p, nearest first.
+// Each distance is worked out once, as the shading asks this for every cell.
 export const neighbours = (points, p, k = K) =>
-  [...points].sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y)).slice(0, k)
+  points
+    .map((point) => [(point.x - p.x) ** 2 + (point.y - p.y) ** 2, point])
+    .sort((a, b) => a[0] - b[0])
+    .slice(0, k)
+    .map(([, point]) => point)
 
 export const predict = (near) => (near.filter((n) => n.label === 1).length * 2 > near.length ? 1 : 0)
+
+// What the model would answer all over the board: one SVG path per class, in the
+// board's units (-100 to 100). Cells of the same class in a row are merged.
+export function regions(points, k, size = 50) {
+  const paths = ['', '']
+  const cell = 200 / size
+  const at = (i) => -100 + i * cell // left or top edge of a column or row
+  for (let row = 0; row < size; row++) {
+    const y = -(at(row) + cell / 2) / 100 // SVG y grows downward
+    const labels = Array.from({ length: size }, (_, col) => predict(neighbours(points, { x: (at(col) + cell / 2) / 100, y }, k)))
+    for (let start = 0, col = 1; col <= size; col++) {
+      if (labels[col] === labels[start]) continue
+      paths[labels[start]] += `M${at(start)} ${at(row)}H${at(col)}v${cell}H${at(start)}z`
+      start = col
+    }
+  }
+  return paths
+}
 
 function makeRound(name, perClass, noise) {
   const turn = Math.random() * 2 * Math.PI

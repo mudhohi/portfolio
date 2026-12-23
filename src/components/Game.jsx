@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { K, ROUNDS, neighbours, newGame, predict } from '../game.js'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { K, ROUNDS, neighbours, newGame, predict, regions } from '../game.js'
 import Section from './Section.jsx'
 
 // Two classes differ in color and in shape, so color is not the only clue.
@@ -21,14 +21,17 @@ export default function Game() {
   const [rounds, setRounds] = useState(newGame)
   const [guesses, setGuesses] = useState([])
   const [index, setIndex] = useState(0)
+  const [k, setK] = useState(K) // only for looking inside the model; the score always uses K
   const actionRef = useRef(null)
   const played = useRef(false)
 
   const { name, points, mystery } = rounds[index]
   const answered = guesses.length > index
   const finished = answered && index === ROUNDS - 1
-  const near = neighbours(points, mystery)
-  const model = predict(near)
+  const model = predict(neighbours(points, mystery))
+  const near = neighbours(points, mystery, k)
+  const maxK = Math.min(15, points.length - 3)
+  const areas = useMemo(() => (answered ? regions(points, k) : null), [points, k, answered])
 
   const you = guesses.filter((g, i) => g === rounds[i].mystery.label).length
   const bot = rounds.slice(0, guesses.length).filter((r) => predict(neighbours(r.points, r.mystery)) === r.mystery.label).length
@@ -43,6 +46,7 @@ export default function Game() {
     setGuesses([...guesses, label])
   }
   const next = () => {
+    setK(K)
     if (!finished) return setIndex(index + 1)
     setRounds(newGame())
     setGuesses([])
@@ -57,7 +61,7 @@ export default function Game() {
         <div className="glass flex flex-col p-6 sm:p-9">
           <h3 className="text-2xl font-bold sm:text-3xl">Beat the Model</h3>
           <p className="mt-3 text-sm leading-7 text-soft">
-            Which class is the <strong className="text-fg">?</strong> point? A {K}-nearest-neighbors model answers the same question. See who reads the data better over {ROUNDS} rounds. The later rounds have less data.
+            Which class is the <strong className="text-fg">?</strong> point? A {K}-nearest-neighbors model answers the same question. See who reads the data better over {ROUNDS} rounds. The later rounds have less data. After each answer you can look inside the model.
           </p>
 
           <dl className="mt-6 flex gap-10">
@@ -78,10 +82,15 @@ export default function Game() {
           <svg
             viewBox="-104 -104 208 208"
             role="img"
-            aria-label={`Scatter plot, ${name}: blue circles and amber diamonds, with one unlabeled white point.`}
+            aria-label={`Scatter plot, ${name}: blue circles and amber diamonds, ${answered ? `over shaded areas showing the model's answers with K = ${k}` : 'with one unlabeled white point'}.`}
             className="mt-4 aspect-square w-full max-w-[24rem]"
           >
             <rect x="-103" y="-103" width="206" height="206" rx="12" fill="rgb(0 0 0 / 0.45)" stroke="rgb(255 255 255 / 0.14)" />
+            {areas && (
+              <g shapeRendering="crispEdges" className="motion-safe:animate-[reveal_0.6s_ease-out]">
+                {areas.map((d, label) => <path key={label} d={d} fill={classes[label].color} fillOpacity="0.26" />)}
+              </g>
+            )}
             {answered && near.map((n, i) => (
               <line key={i} x1={mystery.x * 100} y1={-mystery.y * 100} x2={n.x * 100} y2={-n.y * 100} stroke="#fff" strokeWidth="0.8" />
             ))}
@@ -106,13 +115,36 @@ export default function Game() {
             )}
           </div>
 
-          <p role="status" className="mt-3 min-h-18 max-w-sm text-center text-[13px] leading-6 text-soft">
+          <p role="status" className="mt-3 min-h-6 text-center text-[13px] leading-6 text-soft">
             {answered && (
               <>
-                <strong className="text-fg">{guesses[index] === mystery.label ? 'Correct!' : 'Not quite.'}</strong> It was {classes[mystery.label].name}. The model said {classes[model].name}, going by the {K} closest points (white lines).
+                <strong className="text-fg">{guesses[index] === mystery.label ? 'Correct!' : 'Not quite.'}</strong> It was {classes[mystery.label].name}. The model said {classes[model].name}.
               </>
             )}
           </p>
+
+          <div className="mt-3 w-full max-w-[24rem] border-t border-line pt-3">
+            <label htmlFor="game-k" className="flex justify-between gap-3 text-xs text-soft">
+              <span>K: how many neighbors the model asks</span>
+              <strong className="text-fg">{k}</strong>
+            </label>
+            <input
+              id="game-k"
+              type="range"
+              min="1"
+              max={maxK}
+              step="2"
+              value={k}
+              disabled={!answered}
+              onChange={(e) => setK(Number(e.target.value))}
+              className="mt-2 w-full cursor-pointer accent-white disabled:cursor-default disabled:opacity-40"
+            />
+            <p className="mt-1 min-h-18 text-[13px] leading-6 text-soft">
+              {answered
+                ? <>The shading is the model’s answer at every spot. With K = {k} it says <strong className="text-fg">{classes[predict(near)].name}</strong> for this point, going by the white lines. Slide to see the border change.</>
+                : 'Answer first to see how the model splits the board.'}
+            </p>
+          </div>
         </div>
       </div>
     </Section>

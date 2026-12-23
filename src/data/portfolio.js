@@ -79,7 +79,15 @@ const github = 'https://github.com/mudhohi'
 
 // `categories` must match names in projectFilters; a project can have several.
 // `repo` is optional: a card shows its GitHub button only when the repository exists.
+// `demo` is optional: the address of a running copy. `demoLabel` renames its button.
 // `images` is optional: files in public/media/projects/, each with a "-thumb" copy.
+const figure = (file, alt, caption) => ({
+  src: `/media/projects/${file}.webp`,
+  thumb: `/media/projects/${file}-thumb.webp`,
+  alt,
+  caption,
+})
+
 export const projects = [
   {
     title: 'Capstone LSTM – Stock Prediction Dashboard',
@@ -102,6 +110,11 @@ export const projects = [
     tags: ['Python', 'Random Forest', 'QGIS', 'GeoPandas'],
     categories: ['AI & Data', 'Geospatial'],
     repo: `${github}/uas-sig-spatial-rekomendasi-new-umkm-surabaya`,
+    demo: 'https://uas-sig-nomor2-rekomendasi.streamlit.app/',
+    images: [
+      figure('surabaya-umkm-map', 'Map of Surabaya districts shaded green for high and red for low potential, with market and campus markers', 'Potential by district · © OpenStreetMap contributors'),
+      figure('surabaya-umkm-importance', 'Bar chart of Random Forest feature importance, led by existing business density', 'Feature importance'),
+    ],
   },
   {
     title: 'Street Vendor Accessibility Analysis – Malang',
@@ -109,6 +122,8 @@ export const projects = [
     tags: ['Python', 'Streamlit', 'Folium', 'GIS'],
     categories: ['Geospatial', 'AI & Data'],
     repo: `${github}/uas-sig-spatial-pkl-malang`,
+    demo: 'https://uas-sig-spatial-pkl-malang.streamlit.app/',
+    images: [figure('malang-pkl-map', 'Map of Malang with markets, their 3 km buffers, street vendor clusters inside and outside them, and proposed satellite markets', 'Market reach and blank spots · © OpenStreetMap contributors')],
   },
   {
     title: 'Kopi Kuylah – Cafe Point-of-Sale Application',
@@ -140,20 +155,16 @@ export const projects = [
     description: 'Group project: a Packet Tracer topology for departments on three floors across two buildings, with a multilayer switch, four access switches, two routers configured with RIP, a DHCP server and three wireless access points.',
     tags: ['Cisco', 'Networking', 'Topology'],
     categories: ['Networking'],
-    images: [
-      {
-        src: '/media/projects/network-design-topology.webp',
-        thumb: '/media/projects/network-design-topology-thumb.webp',
-        alt: 'Topology diagram of the network across Building A and Building B',
-        caption: 'Topology redrawn from the Packet Tracer file',
-      },
-    ],
+    images: [figure('network-design-topology', 'Topology diagram of the network across Building A and Building B', 'Topology redrawn from the Packet Tracer file')],
   },
   {
     title: 'Burger Restaurant Mobile Ordering – Figma',
     description: 'Designed low-fidelity wireframes and interactive high-fidelity prototypes with accessibility and responsive layout considerations.',
     tags: ['Figma', 'UI/UX', 'Prototyping'],
     categories: ['UI/UX'],
+    demo: 'https://www.figma.com/proto/D7hEazBTCyDCdp8WLGMMwT/UI-uX?node-id=26-112&t=0mcyPrupS7YVLdq8-1',
+    demoLabel: 'Figma prototype',
+    images: [figure('burger-go-screens', 'Four screens of the Burger Go app: welcome, menu, burger customization and order status', 'Burger Go prototype screens')],
   },
   {
     title: 'Premium Account Marketplace – C++',

@@ -45,14 +45,23 @@ export default function Projects({ skill, onClearSkill }) {
                 {p.status && <p className="chip mb-3 self-start !border-prism-amber/60 !text-prism-amber">{p.status}</p>}
                 <h3 className="text-[17px] leading-snug font-semibold">{p.title}</h3>
                 <p className="mt-3 text-[13.5px] leading-7 text-soft">{p.description}</p>
-                {p.images && <ImageGrid items={p.images} ratio="aspect-[8/5]" className="mt-4 grid-cols-1" />}
+                {p.images && <ImageGrid items={p.images} ratio="aspect-[8/5]" className={`mt-4 ${p.images.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`} />}
                 <ul className="mt-auto flex flex-wrap gap-2 pt-5">
                   {p.tags.map((t) => <li key={t} className="chip">{t}</li>)}
                 </ul>
-                {p.repo && (
-                  <a href={p.repo} target="_blank" rel="noopener noreferrer" aria-label={`GitHub: ${p.title}`} className="btn btn-sm mt-5 self-start">
-                    <Icon name="github" className="size-4" /> GitHub
-                  </a>
+                {(p.demo || p.repo) && (
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {p.demo && (
+                      <a href={p.demo} target="_blank" rel="noopener noreferrer" aria-label={`${p.demoLabel ?? 'Live demo'}: ${p.title}`} className="btn btn-sm btn-solid">
+                        <Icon name="external" className="size-4" /> {p.demoLabel ?? 'Live demo'}
+                      </a>
+                    )}
+                    {p.repo && (
+                      <a href={p.repo} target="_blank" rel="noopener noreferrer" aria-label={`GitHub: ${p.title}`} className="btn btn-sm">
+                        <Icon name="github" className="size-4" /> GitHub
+                      </a>
+                    )}
+                  </div>
                 )}
               </article>
             </motion.li>

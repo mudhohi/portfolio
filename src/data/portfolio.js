@@ -73,12 +73,13 @@ export const skills = [
   },
 ]
 
-export const projectFilters = ['All', 'Web & Systems', 'AI & Data', 'Geospatial', 'UI/UX']
+export const projectFilters = ['All', 'Web & Systems', 'AI & Data', 'Geospatial', 'Networking', 'UI/UX']
 
 const github = 'https://github.com/mudhohi'
 
 // `categories` must match names in projectFilters; a project can have several.
 // `repo` is optional: a card shows its GitHub button only when the repository exists.
+// `images` is optional: files in public/media/projects/, each with a "-thumb" copy.
 export const projects = [
   {
     title: 'Capstone LSTM – Stock Prediction Dashboard',
@@ -135,6 +136,20 @@ export const projects = [
     categories: ['Web & Systems'],
   },
   {
+    title: 'Two-Building Network Design – Cisco Packet Tracer',
+    description: 'Group project: a Packet Tracer topology for departments on three floors across two buildings, with a multilayer switch, four access switches, two routers configured with RIP, a DHCP server and three wireless access points.',
+    tags: ['Cisco', 'Networking', 'Topology'],
+    categories: ['Networking'],
+    images: [
+      {
+        src: '/media/projects/network-design-topology.webp',
+        thumb: '/media/projects/network-design-topology-thumb.webp',
+        alt: 'Topology diagram of the network across Building A and Building B',
+        caption: 'Topology redrawn from the Packet Tracer file',
+      },
+    ],
+  },
+  {
     title: 'Burger Restaurant Mobile Ordering – Figma',
     description: 'Designed low-fidelity wireframes and interactive high-fidelity prototypes with accessibility and responsive layout considerations.',
     tags: ['Figma', 'UI/UX', 'Prototyping'],
@@ -153,6 +168,8 @@ const skillAliases = {
   'Oracle Database': 'Oracle DB',
   'Interactive Prototyping': 'Prototyping',
   Wireframing: 'Prototyping',
+  'Cisco Networking Fundamentals': 'Cisco',
+  'Network Topology Design': 'Topology',
 }
 export const projectsUsing = (skill) => projects.filter((p) => p.tags.includes(skillAliases[skill] ?? skill))
 

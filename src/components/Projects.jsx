@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { projectFilters, projects, projectsUsing } from '../data/portfolio.js'
 import Section from './Section.jsx'
 import Icon from './Icon.jsx'
+import { ImageGrid } from './Media.jsx'
 
 export default function Projects({ skill, onClearSkill }) {
   const [filter, setFilter] = useState('All')
@@ -44,6 +45,7 @@ export default function Projects({ skill, onClearSkill }) {
                 {p.status && <p className="chip mb-3 self-start !border-prism-amber/60 !text-prism-amber">{p.status}</p>}
                 <h3 className="text-[17px] leading-snug font-semibold">{p.title}</h3>
                 <p className="mt-3 text-[13.5px] leading-7 text-soft">{p.description}</p>
+                {p.images && <ImageGrid items={p.images} ratio="aspect-[8/5]" className="mt-4 grid-cols-1" />}
                 <ul className="mt-auto flex flex-wrap gap-2 pt-5">
                   {p.tags.map((t) => <li key={t} className="chip">{t}</li>)}
                 </ul>

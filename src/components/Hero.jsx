@@ -39,7 +39,7 @@ export default function Hero() {
         </p>
         <div className="cta-row">
           <a href={hero.cta.href} className="cta">{hero.cta.label}</a>
-          <SocialLinks only={['LinkedIn', 'WhatsApp']} />
+          <SocialLinks only={['GitHub', 'LinkedIn']} />
         </div>
         {!failed && <div className={loaded ? 'loader done' : 'loader'} id="loader" aria-hidden={loaded}>Loading model</div>}
       </div>

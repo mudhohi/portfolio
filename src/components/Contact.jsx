@@ -5,8 +5,6 @@ import CubeArrows from './CubeArrows.jsx'
 import Icon from './Icon.jsx'
 import SocialLinks from './SocialLinks.jsx'
 
-const whatsapp = socials.find((s) => s.icon === 'whatsapp')
-
 export default function Contact() {
   const stageRef = useRef(null)
   const { sceneRef, state } = useGlassScene(stageRef, contactStage, { lazy: true })
@@ -50,9 +48,6 @@ export default function Contact() {
               <Icon name={status === 'copied' ? 'check' : 'copy'} className="size-4" />
               {status === 'copied' ? 'Email copied!' : profile.email}
             </button>
-            <a href={whatsapp.url} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${profile.phone}`} className="btn">
-              <Icon name="whatsapp" className="size-4" /> {profile.phone}
-            </a>
           </div>
           <p role="status" className="mt-3 min-h-5 text-sm text-soft">
             {status === 'copied' && <span className="sr-only">Email address copied to clipboard</span>}

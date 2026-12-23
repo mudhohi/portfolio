@@ -46,3 +46,7 @@
   .hero .nav-links { gap: 16px; }
   .hero .nav-links a, .hero .logo { font-size: 13px; }
 }
+/* no room for the name beside four links; the headline below already shows it */
+@media (max-width: 480px) {
+  .hero .logo b, .hero .logo span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

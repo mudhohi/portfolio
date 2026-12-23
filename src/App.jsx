@@ -11,6 +11,7 @@ import Projects from './components/Projects.jsx'
 import Experience from './components/Experience.jsx'
 import Awards from './components/Awards.jsx'
 import Certifications from './components/Certifications.jsx'
+import Game from './components/Game.jsx'
 import Contact from './components/Contact.jsx'
 
 export default function App() {
@@ -36,6 +37,7 @@ export default function App() {
         <Experience />
         <Awards />
         <Certifications />
+        <Game />
       </main>
       <Contact />
     </MotionConfig>

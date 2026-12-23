@@ -9,7 +9,6 @@ export const profile = {
   location: 'West Jakarta, Indonesia',
   locationShort: 'West Jakarta, ID',
   email: 'fmudhohi11@gmail.com',
-  phone: '+62 813-1658-0112',
   photo: '/media/profile.webp',
   gpa: '3.72/4.00',
   languages: 'Indonesian (Native), English',
@@ -28,6 +27,7 @@ export const hero = {
   links: [
     { label: 'About', href: '#profile' },
     { label: 'Projects', href: '#projects' },
+    { label: 'Play', href: '#play' },
     { label: 'Contact', href: '#contact' },
   ],
 }
@@ -38,11 +38,10 @@ export const contactStage = ['Let\'s', 'Connect']
 export const socials = [
   { label: 'GitHub', icon: 'github', url: 'https://github.com/mudhohi' },
   { label: 'LinkedIn', icon: 'linkedin', url: 'https://www.linkedin.com/in/ahmad-faqih-mudhohi-3a87271a9/' },
-  { label: 'WhatsApp', icon: 'whatsapp', url: `https://wa.me/${profile.phone.replace(/\D/g, '')}` },
   { label: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/faqihmdhh' },
 ]
 
-export const navLinks = ['About', 'Skills', 'Projects', 'Experience', 'Awards', 'Certifications', 'Contact']
+export const navLinks = ['About', 'Skills', 'Projects', 'Experience', 'Awards', 'Certifications', 'Play', 'Contact']
 
 export const education = {
   school: 'Universitas Mercu Buana',

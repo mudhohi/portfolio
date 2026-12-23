@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 
 const stops = [
   ['profile', 'Profile'], ['about', 'About'], ['skills', 'Skills'], ['projects', 'Projects'],
-  ['experience', 'Experience'], ['awards', 'Awards'], ['certifications', 'Certificates'], ['contact', 'Contact'],
+  ['experience', 'Experience'], ['awards', 'Awards'], ['certifications', 'Certificates'], ['play', 'Play'], ['contact', 'Contact'],
 ]
 
 // The hero's dots, carried down the page to show which section you are in.

@@ -39,6 +39,12 @@ block of `src/index.css`.
 
 - Awards are the `awards` list in `portfolio.js`; poster images are in `public/media/awards/`.
 
+## Mini game
+
+"Beat the Model" (`src/components/Game.jsx`): the visitor guesses the class of a new point
+on a scatter plot and competes with a k-nearest-neighbors model over 10 rounds. The last five have less data, which the model handles worse. Data
+shapes, round count and `K` are in `src/game.js`.
+
 ## 3D hero
 
 The glass cube hero is in `src/components/Hero.jsx` (markup), `Hero.css`
@@ -77,6 +83,7 @@ everything in `public/` is visible to anyone.
     ├── App.jsx
     ├── index.css
     ├── data/portfolio.js
+    ├── game.js
     ├── three/{glassScene,shaders}.js
     ├── hooks/{useGlassScene,usePointerLight}.js
     └── components/
@@ -85,7 +92,7 @@ everything in `public/` is visible to anyone.
         ├── Profile.jsx, About.jsx, Skills.jsx, Projects.jsx
         ├── Experience.jsx, Awards.jsx
         ├── Certifications.jsx, CertificateRing.jsx
-        ├── Contact.jsx
+        ├── Contact.jsx, Game.jsx
         ├── Section.jsx, Media.jsx, SocialLinks.jsx
         └── Icon.jsx
 ```

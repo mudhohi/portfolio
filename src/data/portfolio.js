@@ -214,8 +214,8 @@ export const experience = [
         date: '9–11 Jun 2026',
         description: 'Coordinated equipment procurement, inventory tracking, and venue setup for event operations, serving on the committee for both the International Seminar and the National Competition.',
         photos: [
-          photo('mbec-committee-group', 'Group photo of MBEC members in uniform in a meeting room', 'MBEC members'),
-          photo('mbec-committee-hall', 'Four MBEC members in uniform in an auditorium', 'MBEC committee'),
+          photo('mbec-committee-group', 'Group photo of the MBEC committee in uniform in a meeting room', 'MBEC Committee Day 1'),
+          photo('mbec-committee-hall', 'Four Warehouse Division members in uniform in an auditorium', 'Warehouse Members'),
         ],
         certificates: [mbecCertificates.seminar2026, mbecCertificates.competition2026],
       },
@@ -244,6 +244,7 @@ export const experience = [
         title: 'English Event – Field Division',
         date: '17–20 Jun 2025',
         description: 'Secured room permits and allocated venues for competitions, seminars, and weekly meetings.',
+        photos: [photo('english-event-2025-committee', 'MBEC members in brown uniforms posing with claw gestures outside a building at night', 'English Event 2025 committee')],
         certificates: [mbecCertificates.englishEvent2025],
       },
     ],

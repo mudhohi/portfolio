@@ -146,9 +146,16 @@ export const projects = [
   },
   {
     title: 'Car Rental Web Application',
-    description: 'Built vehicle catalogs, booking management, and checkout functionality using PHP, MariaDB, and XAMPP.',
+    description: 'Configured the database for a PHP car rental app based on the Codekop rental application by Fauzan Falah, with vehicle catalog, booking, payment confirmation and admin management on MariaDB and XAMPP.',
     tags: ['PHP', 'MariaDB', 'XAMPP'],
     categories: ['Web & Systems'],
+    repo: `${github}/car-rental-web-application`,
+    images: [
+      figure('car-rental-catalog', 'Vehicle catalog with three cars, daily rates and booking buttons', 'Catalog'),
+      figure('car-rental-booking', 'Booking form beside the selected car', 'Booking'),
+      figure('car-rental-payment', 'Booking details with payment instructions', 'Payment'),
+      figure('car-rental-admin-vehicles', 'Admin table of vehicles with edit and delete actions', 'Admin: vehicles'),
+    ],
   },
   {
     title: 'Two-Building Network Design – Cisco Packet Tracer',
